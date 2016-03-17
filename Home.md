@@ -31,3 +31,15 @@ spark/bin/sparkR
 
 ############## specific AMI image doesn't work currently ##############
 /usr/share/spark/ec2/spark-ec2 --key-pair SparkLaunch --identity-file /root/.ssh/SparkLaunch.pem --ami ami-37200d5d --master-instance-type m3.large --instance-type m3.large --slaves 1 --vpc-id vpc-7cecc319 --subnet-id subnet-0759de2c --zone us-east-1a --copy-aws-credentials launch test_cluster
+
+
+/usr/share/spark/ec2/spark-ec2 --key-pair=SparkLaunch --identity-file=/root/.ssh/SparkLaunch.pem --ami=ami-78dade12 --region=us-east-1 --zone=us-east-1a --instance-type=r3.xlarge --slaves=2 --delete-groups --copy-aws-credentials launch test_cluster
+/usr/share/spark/ec2/spark-ec2 --key-pair SparkLaunch --identity-file /root/.ssh/SparkLaunch.pem stop test_cluster
+/usr/share/spark/ec2/spark-ec2 --key-pair SparkLaunch --identity-file /root/.ssh/SparkLaunch.pem start test_cluster
+/usr/share/spark/ec2/spark-ec2 --key-pair SparkLaunch --identity-file /root/.ssh/SparkLaunch.pem destroy test_cluster
+http://host-name:8787 <-- RStudio
+http://host-name:8080 <-- Cluster Monitor
+http://host-name:5080/ganglia/ <-- like Windows Task Master
+$ sudo rstudio-server stop
+$ sudo rstudio-server start
+$ sudo rstudio-server restart
