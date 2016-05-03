@@ -23,3 +23,5 @@ tar xvf spark-1.6.0.tgz
 cd spark-1.6.0  
 export MAVEN_OPTS="-Xmx2g -XX:MaxPermSize=512M -XX:ReservedCodeCacheSize=512m"  
 ./make-distribution.sh --name spark-1.6.0-bin-hadoop2.4-hive-yarn --tgz -Pyarn -Phadoop-2.4 -Dhadoop.version=2.4.0 -Psparkr -Phive -Phive-thriftserver -DskipTests  
+
+### the built folder can be used as the pre-built source file of spark  
