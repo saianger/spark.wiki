@@ -12,3 +12,7 @@ SparkContext.textFile internally calls org.apache.hadoop.mapred.FileInputFormat.
 
 ## Command for creating instances
 /usr/share/spark/ec2/spark-ec2 --key-pair=SparkLaunch --identity-file=/root/.ssh/SparkLaunch.pem --ami=ami-d533d7b8 --region=us-east-1 --zone=us-east-1a --instance-type=r3.2xlarge --slaves=7 --hadoop-major-version=yarn --additional-tags=Costs:BMW-Mini,Provisioning:Development,Purpose:ANALYTICS,Stage:Development --delete-groups --copy-aws-credentials launch BMW-Mini
+
+## In order to access s3, you need to setup keys
+export AWS_ACCESS_KEY_ID=<your access>
+export AWS_SECRET_ACCESS_KEY=<your secret>
